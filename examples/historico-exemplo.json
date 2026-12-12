@@ -1,0 +1,113 @@
+{
+  "curso_config": {
+    "obrig_ch": 3360,
+    "opt_ch": 240
+  },
+  "disciplinas": [
+    {
+      "ano_periodo": "2024.2",
+      "codigo": "EX01001",
+      "disciplina": "CALCULO I",
+      "carga_horaria": 60,
+      "conceito": "BOM",
+      "tipo_disciplina": "obrigatoria"
+    },
+    {
+      "ano_periodo": "2024.2",
+      "codigo": "EX01002",
+      "disciplina": "PROGRAMACAO DE COMPUTADORES",
+      "carga_horaria": 90,
+      "conceito": "EXC",
+      "tipo_disciplina": "obrigatoria"
+    },
+    {
+      "ano_periodo": "2024.2",
+      "codigo": "EX01003",
+      "disciplina": "FISICA GERAL I",
+      "carga_horaria": 60,
+      "conceito": "INS",
+      "tipo_disciplina": "obrigatoria"
+    },
+    {
+      "ano_periodo": "2024.4",
+      "codigo": "EX01003",
+      "disciplina": "FISICA GERAL I",
+      "carga_horaria": 60,
+      "conceito": "BOM",
+      "tipo_disciplina": "obrigatoria"
+    },
+    {
+      "ano_periodo": "2024.4",
+      "codigo": "EX01010",
+      "disciplina": "ESTRUTURAS DE DADOS",
+      "carga_horaria": 90,
+      "conceito": "REG_RF",
+      "tipo_disciplina": "obrigatoria"
+    },
+    {
+      "ano_periodo": "2025.2",
+      "codigo": "EX01010",
+      "disciplina": "ESTRUTURAS DE DADOS",
+      "carga_horaria": 90,
+      "conceito": "EXC",
+      "tipo_disciplina": "obrigatoria"
+    },
+    {
+      "ano_periodo": "2025.2",
+      "codigo": "OP02001",
+      "disciplina": "INTERACAO HUMANO-COMPUTADOR",
+      "carga_horaria": 60,
+      "conceito": "EXC",
+      "tipo_disciplina": "optativa"
+    },
+    {
+      "ano_periodo": "2025.2",
+      "codigo": "EQ03005",
+      "disciplina": "MATEMATICA APLICADA (EQUIVALENTE A 60H)",
+      "carga_horaria": 90,
+      "ch_integralizacao": 60,
+      "conceito": "REG",
+      "tipo_disciplina": "obrigatoria"
+    },
+    {
+      "ano_periodo": "2025.4",
+      "codigo": "AT04001",
+      "disciplina": "ATIVIDADES CURRICULARES DE EXTENSAO I",
+      "carga_horaria": 90,
+      "conceito": "EXC",
+      "tipo_disciplina": "extensao"
+    },
+    {
+      "ano_periodo": "2025.4",
+      "codigo": "AT04002",
+      "disciplina": "ATIVIDADES COMPLEMENTARES",
+      "carga_horaria": 120,
+      "conceito": "EXC",
+      "tipo_disciplina": "complementar"
+    },
+    {
+      "ano_periodo": "2025.4",
+      "codigo": "EL05001",
+      "disciplina": "LIBRAS BASICO",
+      "carga_horaria": 30,
+      "conceito": "EXC",
+      "tipo_disciplina": "eletiva"
+    },
+    {
+      "ano_periodo": "2026.2",
+      "codigo": "EX01025",
+      "disciplina": "ENGENHARIA DE SOFTWARE",
+      "carga_horaria": 60,
+      "conceito": "CURSANDO",
+      "tipo_disciplina": "obrigatoria"
+    },
+    {
+      "ano_periodo": "2026.2",
+      "codigo": "OP02010",
+      "disciplina": "TOPICOS ESPECIAIS EM IA",
+      "carga_horaria": 60,
+      "conceito": "CURSANDO",
+      "tipo_disciplina": "optativa"
+    }
+  ]
+}

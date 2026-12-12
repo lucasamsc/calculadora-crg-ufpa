@@ -1,0 +1,6 @@
+# Qualquer alteração no repositório, especialmente em LICENSE, NOTICE,
+# workflows de segurança e regras de cálculo, exige revisão do proprietário:
+* @lucasamsc
+/LICENSE @lucasamsc
+/NOTICE @lucasamsc
+/.github/ @lucasamsc

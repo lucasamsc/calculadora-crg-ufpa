@@ -1,0 +1,100 @@
+name: CI — Licença GPL-3.0, Proteção LGPD e Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  license-and-privacy-guard:
+    name: Auditoria de Licença GPL-3.0 & Anti-Vazamento LGPD
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Verificar integridade da licença GNU GPL v3.0 e cabeçalhos SPDX
+        run: |
+          python3 - << 'EOF'
+          from pathlib import Path
+          import sys
+
+          lic = Path("LICENSE")
+          if not lic.exists():
+              sys.exit("ERRO: Arquivo LICENSE foi removido!")
+          text = lic.read_text(encoding="utf-8")
+          if "GNU GENERAL PUBLIC LICENSE" not in text or "Version 3, 29 June 2007" not in text:
+              sys.exit("ERRO: O arquivo LICENSE não corresponde à GNU GPL v3.0 oficial!")
+
+          if not Path("NOTICE").exists():
+              sys.exit("ERRO: Arquivo NOTICE ausente!")
+
+          required = ["app.py", "parser_historico.py", "script.js", "style.css", "index.html"]
+          for f in required:
+              c = Path(f).read_text(encoding="utf-8")
+              if "SPDX-License-Identifier: GPL-3.0-only" not in c:
+                  sys.exit(f"ERRO: Cabeçalho SPDX GPL-3.0-only ausente em {f}!")
+          print("OK: Licença GNU GPL v3.0 e cabeçalhos SPDX verificados.")
+          EOF
+
+      - name: Bloquear PDFs ou vazamento de dados pessoais do SIGAA (LGPD Guard)
+        run: |
+          python3 - << 'EOF'
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          for path_str in tracked:
+              p = Path(path_str)
+              if path_str.startswith("privado/") or p.suffix.lower() == ".pdf":
+                  sys.exit(f"BLOQUEADO (LGPD): Arquivo potencialmente sensível rastreado no Git: {path_str}")
+
+              if path_str.startswith((".github/", "tests/")):
+                  continue
+
+              try:
+                  content = p.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+
+              if re.search(r"c[oó]digo de verifica[cç][aã]o:\s*[0-9a-f]{8,12}", content, re.I):
+                  sys.exit(f"BLOQUEADO (LGPD): Código de verificação real do SIGAA detectado em {path_str}!")
+              if re.search(r"Matr[ií]cula:\s*20\d{10}", content, re.I):
+                  sys.exit(f"BLOQUEADO (LGPD): Número de matrícula real detectado em {path_str}!")
+
+          print("OK: Nenhum PDF ou dado pessoal do SIGAA rastreado.")
+          EOF
+
+  automated-tests:
+    name: Testes Unitários & Sintaxe JS
+    runs-on: ubuntu-latest
+    needs: license-and-privacy-guard
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instalar dependências Python
+        run: pip install -r requirements.txt
+
+      - name: Validar sintaxe JavaScript
+        run: node --check script.js
+
+      - name: Executar suíte de testes
+        run: python -m unittest discover -s tests -v

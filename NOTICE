@@ -1,0 +1,18 @@
+Calculadora de CRG e Integralização — UFPA
+Copyright (C) 2026 Lucas Samuel Santiago Camelo (@lucasamsc)
+
+Este software é distribuído sob os termos da licença GNU General Public License v3.0 (GPL-3.0-only).
+Consulte o arquivo LICENSE na raiz deste repositório para o texto completo da licença.
+
+AVISO DE AUTORIA E USO DE DERIVADOS:
+Qualquer modificação, redistribuição ou trabalho derivado deste projeto deve:
+1. Manter os avisos originais de direitos autorais e este arquivo NOTICE;
+2. Permanecer licenciado integralmente sob a GNU General Public License v3.0 (código aberto);
+3. Indicar claramente quaisquer alterações realizadas em relação ao projeto original.
+
+ISENÇÃO DE VÍNCULO INSTITUCIONAL:
+Este é um projeto acadêmico independente e de código aberto desenvolvido por discente para auxiliar
+estudantes na conferência e simulação do Coeficiente de Rendimento Geral (CRG), Coeficiente de
+Rendimento do Período Letivo (CRPL) e Integralização Curricular, com base nas regras públicas da
+Instrução Normativa nº 02/2008 — PROEG/UFPA. O projeto não possui vínculo oficial com o CTIC ou a
+administração da Universidade Federal do Pará (UFPA).

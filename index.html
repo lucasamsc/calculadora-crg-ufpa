@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only | Copyright (C) 2026 Lucas Samuel Santiago Camelo (@lucasamsc) -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de CRG e Integralização - UFPA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-top">
+                <span class="ufpa-badge">UFPA • SIGAA</span>
+            </div>
+            <h1>Calculadora de CRG e Integralização</h1>
+            <p class="subtitle">Acompanhe seu Coeficiente de Rendimento Geral, progresso do curso e simule os próximos semestres</p>
+
+            <nav class="view-tabs" role="tablist" aria-label="Navegação principal">
+                <button id="tab-btn-calc" class="tab-btn active" data-tab="calc" role="tab" aria-selected="true" aria-controls="view-calc" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8" y2="10.01"></line><line x1="12" y1="10" x2="12" y2="10.01"></line><line x1="16" y1="10" x2="16" y2="10.01"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line><line x1="8" y1="18" x2="16" y2="18"></line></svg>
+                    <span>Calculadora &amp; Simulador</span>
+                </button>
+                <button id="tab-btn-guide" class="tab-btn" data-tab="guide" role="tab" aria-selected="false" aria-controls="view-guide" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <span>Como Funciona o Cálculo?</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- ABA 1: CALCULADORA E SIMULADOR -->
+        <div id="view-calc" class="tab-view active" role="tabpanel" aria-labelledby="tab-btn-calc">
+            <section class="dashboard-grid">
+                <!-- Coluna Esquerda: Card do CRG + Raio-X ao Vivo -->
+                <div class="crg-card">
+                    <div class="panel-header-row">
+                        <span class="panel-eyebrow">Seu Rendimento Geral</span>
+                        <span id="crg-tier-badge" class="crg-tier-badge">Sem avaliações</span>
+                    </div>
+
+                    <div class="crg-main-row">
+                        <div class="crg-display-container">
+                            <div class="crg-display">
+                                <span id="crg-value">10.0000</span>
+                            </div>
+                            <div class="crg-label">CRG Atual</div>
+                        </div>
+
+                        <div class="crg-xray">
+                            <div class="xray-title">Raio-X da sua conta ao vivo</div>
+                            <div class="xray-metrics">
+                                <div class="xray-item">
+                                    <span class="xray-item-label">Soma de Pontos (Nota × CH)</span>
+                                    <strong id="xray-points" class="xray-item-val">0,0 pts</strong>
+                                </div>
+                                <div class="xray-item">
+                                    <span class="xray-item-label">CH contabilizada no CRG</span>
+                                    <strong id="xray-ch" class="xray-item-val">0h <small id="xray-count">(0 disc.)</small></strong>
+                                </div>
+                            </div>
+                            <div id="xray-formula" class="xray-formula">
+                                Importe seu PDF do SIGAA ou adicione disciplinas para ver a divisão exata.
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="goto-guide-btn" class="link-guide-btn" type="button">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        <span>Entenda passo a passo como essa conta é feita →</span>
+                    </button>
+                </div>
+
+                <!-- Coluna Direita: Painel de Integralização -->
+                <div class="integralizacao-panel">
+                    <div class="panel-header-row">
+                        <span class="panel-eyebrow">Integralização do Curso</span>
+                    </div>
+
+                    <div class="course-config">
+                        <div class="config-field">
+                            <label for="course-obrig-ch">CH Obrigatória (h)</label>
+                            <input type="number" id="course-obrig-ch" placeholder="Ex: 3360" min="0" step="10">
+                        </div>
+                        <div class="config-field">
+                            <label for="course-opt-ch">CH Optativa (h)</label>
+                            <input type="number" id="course-opt-ch" placeholder="Ex: 240" min="0" step="10">
+                        </div>
+                        <div class="config-field config-total">
+                            <label>CH Exigida</label>
+                            <div id="course-total-ch" class="total-ch-badge">0h</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-header">
+                            <div class="progress-stat">
+                                <span class="stat-label">Integralização Atual</span>
+                                <span id="integ-current-pct" class="stat-value current">0.0%</span>
+                            </div>
+                            <div class="progress-stat right">
+                                <span class="stat-label">Integralização Futura</span>
+                                <span id="integ-future-pct" class="stat-value future">0.0%</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-bar-track">
+                            <div id="progress-future-bar" class="progress-bar-fill future" style="width: 0%;"></div>
+                            <div id="progress-current-bar" class="progress-bar-fill current" style="width: 0%;"></div>
+                        </div>
+
+                        <div class="progress-details">
+                            <div class="detail-card">
+                                <span class="detail-title">Obrigatórias</span>
+                                <div class="detail-numbers">
+                                    <span id="obrig-current-text">0h / 0h</span>
+                                    <span id="obrig-future-badge" class="future-chip" style="display: none;">+0h futuras</span>
+                                </div>
+                            </div>
+                            <div class="detail-card">
+                                <span class="detail-title">Optativas</span>
+                                <div class="detail-numbers">
+                                    <span id="opt-current-text">0h / 0h</span>
+                                    <span id="opt-future-badge" class="future-chip" style="display: none;">+0h futuras</span>
+                                    <span id="opt-excess-badge" class="excess-chip" style="display: none;">+0h extras</span>
+                                    <span id="elet-badge" class="elet-chip" style="display: none;">0h eletivas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <main class="subjects-section">
+                <div class="list-header">
+                    <div class="list-title-group">
+                        <h3>Minhas Disciplinas</h3>
+                        <button id="toggle-all-periods" class="btn-ghost" type="button" style="display: none;">
+                            Recolher Períodos
+                        </button>
+                    </div>
+                    <div class="header-actions">
+                        <input type="file" id="pdf-upload" accept=".pdf,application/pdf" style="display: none;">
+                        <button id="import-pdf-btn" class="btn-pdf" title="Importar Histórico Acadêmico em PDF (SIGAA/UFPA)" type="button">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M12 18v-6"></path><polyline points="9 15 12 12 15 15"></polyline></svg>
+                            <span>Importar PDF</span>
+                        </button>
+                        <input type="file" id="json-upload" accept=".json" style="display: none;">
+                        <button id="import-btn" class="btn-secondary" title="Importar Histórico JSON" type="button">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            Importar JSON
+                        </button>
+                        <button id="add-btn" class="btn-primary" type="button">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-head">
+                        <div class="col col-period">Período</div>
+                        <div class="col col-name">Disciplina</div>
+                        <div class="col col-type">Tipo</div>
+                        <div class="col col-ch">CH</div>
+                        <div class="col col-freq">Freq (%)</div>
+                        <div class="col col-grade">Conceito / Status</div>
+                        <div class="col col-action"></div>
+                    </div>
+                    <div id="subjects-list">
+                        <!-- Dynamic rows go here -->
+                    </div>
+                </div>
+
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <p>Nenhuma disciplina adicionada ainda.</p>
+                    <p class="empty-sub">Importe o PDF do seu histórico emitido pelo SIGAA ou adicione disciplinas manualmente para calcular seu CRG e simular semestres futuros.</p>
+                    <button id="empty-guide-btn" class="btn-secondary" style="margin-top: 1.25rem;" type="button">
+                        Ver como a calculadora funciona
+                    </button>
+                </div>
+
+                <div id="bottom-actions" style="margin-top: 1.5rem; display: flex; justify-content: center;">
+                    <button id="add-btn-bottom" class="btn-primary" style="display: none; width: 100%; max-width: 250px;" type="button">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Adicionar Disciplina
+                    </button>
+                </div>
+            </main>
+
+            <footer>
+                <span class="privacy-note">Processamento 100% local e offline — seus dados não saem do seu computador. • Licença Open Source <strong>GPL-3.0</strong></span>
+                <button id="clear-all" class="btn-secondary" type="button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                    Limpar Tudo
+                </button>
+            </footer>
+        </div>
+
+        <!-- ABA 2: GUIA DIDÁTICO DO CÁLCULO E DA CALCULADORA -->
+        <div id="view-guide" class="tab-view" role="tabpanel" aria-labelledby="tab-btn-guide">
+            <!-- Bloco 1: Como usar a calculadora -->
+            <section class="guide-card">
+                <div class="guide-card-header">
+                    <span class="guide-step-pill">Guia Rápido</span>
+                    <h2>Como usar a Calculadora e o Simulador</h2>
+                    <p>Tudo foi pensado para reproduzir fielmente as regras oficiais do SIGAA/UFPA, funcionando 100% offline no seu computador.</p>
+                </div>
+
+                <div class="how-it-works-grid">
+                    <div class="how-step-box">
+                        <div class="how-step-num">1</div>
+                        <h4>Importe o PDF do SIGAA</h4>
+                        <p>Baixe seu Histórico Acadêmico no SIGAA e clique em <strong>Importar PDF</strong>. A calculadora preenche sozinha todas as matérias, equivalências e a carga horária exigida do seu curso.</p>
+                    </div>
+                    <div class="how-step-box">
+                        <div class="how-step-num">2</div>
+                        <h4>Simule suas próximas notas</h4>
+                        <p>As matérias matriculadas entram como <strong>Cursando / Futura</strong>. Altere o conceito delas para <code>EXC</code>, <code>BOM</code> ou <code>REG</code> (ou clique em <strong>Adicionar</strong>) para descobrir na hora para quanto seu CRG vai subir!</p>
+                    </div>
+                    <div class="how-step-box">
+                        <div class="how-step-num">3</div>
+                        <h4>Veja sua Integralização Real</h4>
+                        <p>A porcentagem <strong style="color: var(--exc-color);">Atual</strong> mostra o que já foi concluído (limitando optativas ao teto do curso, pois horas extras não abatem obrigatórias). A <strong style="color: #d8b4fe;">Futura</strong> projeta seu avanço ao fim do semestre.</p>
+                    </div>
+                    <div class="how-step-box">
+                        <div class="how-step-num">4</div>
+                        <h4>Explore cada semestre (CRPL)</h4>
+                        <p>Clique na barra de qualquer período para abrir ou recolher suas disciplinas (sanfona). Períodos intensivos ímpares (<code>.1</code> e <code>.3</code>) são agrupados automaticamente no semestre regular seguinte (<code>.2</code> e <code>.4</code>).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bloco 2: Como o CRG é calculado -->
+            <section class="guide-card">
+                <div class="guide-card-header">
+                    <span class="guide-step-pill">Regra Oficial • IN nº 02/2008 PROEG/UFPA</span>
+                    <h2>Como o CRG é calculado na prática?</h2>
+                    <p>Em palavras simples: o CRG é uma <strong>média ponderada pelas horas de cada matéria</strong>. Isso quer dizer que uma disciplina grande de <strong>90h pesa 3 vezes mais</strong> na sua nota geral do que uma disciplina curta de <strong>30h</strong>.</p>
+                </div>
+
+                <div class="concepts-subtitle">1º) Cada conceito do histórico vale um número fixo:</div>
+                <div class="concept-cards-grid">
+                    <div class="concept-info-card exc">
+                        <div class="concept-info-top">
+                            <span class="concept-tag">EXC (E)</span>
+                            <span class="concept-score">10,0</span>
+                        </div>
+                        <div class="concept-name">Excelente</div>
+                        <p>Equivale a notas de 9,0 a 10,0. Aprova e soma carga horária.</p>
+                    </div>
+                    <div class="concept-info-card bom">
+                        <div class="concept-info-top">
+                            <span class="concept-tag">BOM (B)</span>
+                            <span class="concept-score">7,5</span>
+                        </div>
+                        <div class="concept-name">Bom</div>
+                        <p>Equivale a notas de 7,0 a 8,9. Aprova e soma carga horária.</p>
+                    </div>
+                    <div class="concept-info-card reg">
+                        <div class="concept-info-top">
+                            <span class="concept-tag">REG (R)</span>
+                            <span class="concept-score">5,0</span>
+                        </div>
+                        <div class="concept-name">Regular</div>
+                        <p>Equivale a notas de 5,0 a 6,9. Aprova se tiver pelo menos 75% de frequência.</p>
+                    </div>
+                    <div class="concept-info-card ins">
+                        <div class="concept-info-top">
+                            <span class="concept-tag">INS (I)</span>
+                            <span class="concept-score">2,5</span>
+                        </div>
+                        <div class="concept-name">Insuficiente</div>
+                        <p>Reprovação por nota (0 a 4,9). Não soma horas, mas <strong>ainda vale 2,5</strong> no CRG!</p>
+                    </div>
+                    <div class="concept-info-card sf">
+                        <div class="concept-info-top">
+                            <span class="concept-tag">SA / SF (S)</span>
+                            <span class="concept-score">0,0</span>
+                        </div>
+                        <div class="concept-name">Sem Avaliação / Freq.</div>
+                        <p>Abandonar a matéria ou reprovar sem frequência mínima entra valendo <strong>zero</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="concepts-subtitle" style="margin-top: 1.5rem;">2º) Depois, aplica-se esta fórmula simples:</div>
+                <div class="formula-banner">
+                    <span class="formula-lhs">CRG =</span>
+                    <div class="formula-fraction">
+                        <div class="formula-num">Soma de (Valor do Conceito × Carga Horária da Disciplina)</div>
+                        <div class="formula-den">Soma das Cargas Horárias de todas as disciplinas válidas no CRG</div>
+                    </div>
+                </div>
+                <p class="formula-note">
+                    <strong>E o CRPL?</strong> A conta é exatamente a mesma, só que feita apenas com as disciplinas daquele semestre específico (enquanto o CRG junta todos os semestres do seu histórico).
+                </p>
+            </section>
+
+            <!-- Bloco 3: Exemplo Prático Passo a Passo -->
+            <section class="guide-card">
+                <div class="guide-card-header">
+                    <span class="guide-step-pill">Exemplo Prático</span>
+                    <h2>Fazendo a conta passo a passo</h2>
+                    <p>Imagine um aluno que cursou <strong>3 disciplinas</strong> em um semestre, somando <strong>210 horas</strong>:</p>
+                </div>
+
+                <div class="example-table-wrap">
+                    <table class="guide-table example-table">
+                        <thead>
+                            <tr>
+                                <th>Disciplina</th>
+                                <th>Carga Horária</th>
+                                <th>Conceito Obtido</th>
+                                <th>Multiplicação (Nota × CH)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Cálculo I</strong></td>
+                                <td>60h</td>
+                                <td><span class="pill-grade bom">BOM = 7,5</span></td>
+                                <td>7,5 × 60 = <strong>450,0 pontos</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Programação</strong></td>
+                                <td>90h</td>
+                                <td><span class="pill-grade exc">EXC = 10,0</span></td>
+                                <td>10,0 × 90 = <strong>900,0 pontos</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Física I</strong> <em>(reprovado)</em></td>
+                                <td>60h</td>
+                                <td><span class="pill-grade ins">INS = 2,5</span></td>
+                                <td>2,5 × 60 = <strong>150,0 pontos</strong></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td><strong>TOTAIS</strong></td>
+                                <td><strong>210h</strong></td>
+                                <td>—</td>
+                                <td><strong>1.500,0 pontos</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <div class="example-steps-row">
+                    <div class="example-step-pill">
+                        <span>Passo 1 • Somar Pontos</span>
+                        <strong>450 + 900 + 150 = 1.500 pts</strong>
+                    </div>
+                    <div class="example-step-pill">
+                        <span>Passo 2 • Somar Horas</span>
+                        <strong>60h + 90h + 60h = 210h</strong>
+                    </div>
+                    <div class="example-step-pill highlight">
+                        <span>Passo 3 • Dividir</span>
+                        <strong>1.500 ÷ 210 = 7,1429</strong>
+                    </div>
+                </div>
+
+                <div class="guide-callout">
+                    <strong>Dúvida muito comum: "Se eu reprovar em Física I e passar com EXC no semestre seguinte, o INS antigo some do CRG?"</strong>
+                    <p><strong>Não some!</strong> Pelo regulamento da UFPA, o CRG retrata todo o seu percurso acadêmico: tanto os 60h com <code>INS (2,5)</code> quanto os novos 60h com <code>EXC (10,0)</code> entram na média do CRG. Já para a <strong>integralização</strong> (horas para se formar), Física I só contará 60h uma única vez quando você for aprovado.</p>
+                </div>
+            </section>
+
+            <!-- Bloco 4: O que entra e o que não entra -->
+            <section class="guide-card">
+                <div class="guide-card-header">
+                    <span class="guide-step-pill">Regras Especiais do SIGAA</span>
+                    <h2>O que entra no CRG vs. O que conta para se formar?</h2>
+                    <p>Nem tudo que aparece no histórico entra nas duas contas ao mesmo tempo. Confira como o SIGAA trata cada símbolo e situação:</p>
+                </div>
+
+                <div class="example-table-wrap">
+                    <table class="guide-table rules-table">
+                        <thead>
+                            <tr>
+                                <th>Tipo de Componente ou Situação no Histórico</th>
+                                <th>Entra no CRG?</th>
+                                <th>Conta na Integralização?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Obrigatórias</strong> <em>(sem símbolo)</em> e <strong>Optativas</strong> <code>*</code> aprovadas (<code>EXC</code>, <code>BOM</code>, <code>REG</code>)</td>
+                                <td><span class="status-yes">Sim</span></td>
+                                <td><span class="status-yes">Sim</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reprovação por nota</strong> (<code>INS</code>) ou <strong>sem frequência</strong> (<code>SA/SF</code>)</td>
+                                <td><span class="status-yes">Sim (vale 2,5 ou 0,0)</span></td>
+                                <td><span class="status-no">Não</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reprovado por Faltas tendo nota</strong> (ex: tirou <code>REG</code>, mas teve Freq &lt; 75%)</td>
+                                <td><span class="status-yes">Sim (mantém 5,0 / 7,5 / 10)</span></td>
+                                <td><span class="status-no">Não soma horas</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Atividades de Extensão e Complementares</strong> <code>@</code></td>
+                                <td><span class="status-no">Não entra no CRG</span></td>
+                                <td><span class="status-yes">Sim (CH Obrigatória)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Estágio Supervisionado e TCC</strong> <code>@</code> <em>(avaliados com conceito)</em></td>
+                                <td><span class="status-yes">Sim</span></td>
+                                <td><span class="status-yes">Sim (CH Obrigatória)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Disciplinas Eletivas</strong> <code>#</code> <em>(fora da grade curricular do seu curso)</em></td>
+                                <td><span class="status-yes">Sim</span></td>
+                                <td><span class="status-no">Não soma na grade</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Equivalências</strong> <code>e</code> / <code>&amp;</code> <em>(ex: cursou matéria de 90h p/ cumprir uma de 60h)</em></td>
+                                <td><span class="status-yes">Sim, usa a CH cursada (90h)</span></td>
+                                <td><span class="status-yes">Sim, usa a CH da grade (60h)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dispensa / Aproveitamento de Estudos</strong></td>
+                                <td><span class="status-no">Não entra no CRG</span></td>
+                                <td><span class="status-yes">Sim</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Trancamento de Matrícula</strong> (<code>NC</code>) e <strong>ENADE</strong> (<code>0h</code>)</td>
+                                <td><span class="status-no">Não</span></td>
+                                <td><span class="status-no">Não</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Matriculado</strong> (<code>Cursando / Futura</code>)</td>
+                                <td><span class="status-neutral">Ainda não (altere p/ simular!)</span></td>
+                                <td><span class="status-future">Conta na barra Futura</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="guide-footer-cta">
+                    <button id="back-to-calc-btn" class="btn-primary" type="button">
+                        ← Voltar para a Calculadora e Simulador
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <template id="row-template">
+        <div class="subject-row">
+            <div class="col col-period">
+                <input type="text" class="input-period" placeholder="Ex: 2026.2">
+            </div>
+            <div class="col col-name">
+                <input type="text" class="input-name" placeholder="Nome da disciplina (opcional)">
+            </div>
+            <div class="col col-type">
+                <div class="select-wrapper">
+                    <select class="input-type">
+                        <option value="OBRIG">Obrigatória</option>
+                        <option value="OPT">Optativa</option>
+                        <option value="ELET">Eletiva (s/ Integraliz.)</option>
+                        <option value="EXT">Extensão (s/ CRG)</option>
+                        <option value="COMP">Complementar (s/ CRG)</option>
+                        <option value="OPT_ATIV">Ativ. Optativa (s/ CRG)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col col-ch">
+                <input type="number" class="input-ch" placeholder="60" min="1" step="1">
+            </div>
+            <div class="col col-freq" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                <input type="number" class="input-freq" placeholder="100" min="0" max="100" step="1">
+                <span class="hours-attended" style="font-size: 0.75rem; color: var(--text-muted); text-align: center;">0h</span>
+            </div>
+            <div class="col col-grade">
+                <div class="select-wrapper">
+                    <select class="input-concept">
+                        <option value="EXC">Excelente (EXC)</option>
+                        <option value="BOM">Bom (BOM)</option>
+                        <option value="REG">Regular (REG)</option>
+                        <option value="REG_RF">Regular - Repr. Falta</option>
+                        <option value="BOM_RF">Bom - Repr. Falta</option>
+                        <option value="EXC_RF">Excelente - Repr. Falta</option>
+                        <option value="INS">Insuficiente (INS)</option>
+                        <option value="SF">Sem Avaliação/Freq. (SA/SF)</option>
+                        <option value="CURSANDO">Cursando / Futura</option>
+                        <option value="DISP">Dispensa / Aproveit.</option>
+                        <option value="TRANC">Trancamento (NC)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col col-action">
+                <button class="btn-delete" title="Remover disciplina" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>

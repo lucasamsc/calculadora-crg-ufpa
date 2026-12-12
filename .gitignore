@@ -1,0 +1,33 @@
+# Dados pessoais e históricos reais (Proteção LGPD - NUNCA comitar)
+privado/
+*historico*.pdf
+*.pdf
+historico-*.json
+!examples/historico-exemplo.json
+
+# Ambiente Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
